@@ -72,7 +72,7 @@ def main():
     torch.cuda.set_device(gpu_ids[0])
     device=torch.device(f"cuda:{gpu_ids[0]}")
     torch.backends.cudnn.enabled = False
-    print("cuDNN enabled:", torch.backends.cudnn.enabled, flush=True)
+    
 
     train_cfg=cfg["TRAIN"]
     data_cfg=cfg["DATA"]
@@ -242,13 +242,7 @@ def main():
                             metrics["siou_loss"].item(),
                             metrics["l1_loss"].item(),metrics["iou"].item(),
                             data_time,forward_loss_time,float(grad_norm),mem)
-                        if step==1:
-                            logger.info("Input template %s | search %s | GT %s",
-                                tuple(template.shape),tuple(search.shape),
-                                tuple(gt.shape))
-                            logger.info("Prediction heatmap %s | boxes %s",
-                                tuple(pred["heatmap_logits"].shape),
-                                tuple(pred["bbox_distances"].shape))
+                        
                 except Exception:
                     save_error(logdir,logger,epoch,step,stage)
                     raise

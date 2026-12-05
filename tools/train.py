@@ -71,7 +71,8 @@ def main():
         raise RuntimeError(f"Requested GPUs {gpu_ids}, but only {available} visible")
     torch.cuda.set_device(gpu_ids[0])
     device=torch.device(f"cuda:{gpu_ids[0]}")
-    torch.backends.cudnn.benchmark=True
+    torch.backends.cudnn.enabled = False
+    print("cuDNN enabled:", torch.backends.cudnn.enabled, flush=True)
 
     train_cfg=cfg["TRAIN"]
     data_cfg=cfg["DATA"]

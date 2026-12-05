@@ -49,51 +49,32 @@ class HiViTBackbone(nn.Module):
     def extract_features(self, images, name="image"):
         if images.ndim != 4 or images.shape[1] != 3:
             raise ValueError(f"Expected [B,3,H,W], got {tuple(images.shape)}")
-
         B, _, H, W = images.shape
         p = self.patch_size
-
-        print(f"\n[HiViT INPUT] {name}: {tuple(images.shape)}", flush=True)
-
         if H % p != 0 or W % p != 0:
             raise ValueError(f"Image dimensions must be divisible by {p}")
-
         tokens = self.backbone.forward_features(images)
-
-        print(f"[HiViT OUTPUT] {name}: {tuple(tokens.shape)}", flush=True)
-
         gh, gw = H // p, W // p
 
         if tokens.shape[1] != gh * gw:
             raise RuntimeError(f"Expected {gh * gw} tokens, got {tokens.shape[1]}")
 
         features = tokens.transpose(1, 2).reshape(B, self.embed_dim, gh, gw)
-
-        print(f"[ADAPTER OUTPUT] {name}: {tuple(features.shape)}", flush=True)
-
         return features
 
     def forward(self, template, search):
         if template.ndim != 4:
             raise ValueError("Template must have shape [B,3,H,W]")
-
         if search.ndim == 4:
             search = search.unsqueeze(1)
-
         if search.ndim != 5:
             raise ValueError("Search must have shape [B,T,3,H,W]")
-
         B, T, C, H, W = search.shape
-
         if template.shape[0] != B:
             raise ValueError("Template and search batch sizes must match")
-
         if C != 3:
             raise ValueError("Search images must have 3 channels")
-
         template_features = self.extract_features(template, "TEMPLATE")
-
-
         search_flat = search.reshape(B * T, C, H, W)
         search_features = self.extract_features(search_flat, "SEARCH")
         search_features = search_features.reshape(
@@ -101,9 +82,7 @@ class HiViTBackbone(nn.Module):
             search_features.shape[-2],
             search_features.shape[-1]
         )
-        print("[HiViTBackbone FINAL OUTPUT]")
-        print("Template:", tuple(template_features.shape), flush=True)
-        print("Search:", tuple(search_features.shape), flush=True)
+
         return {
             "template_features": template_features,
             "search_features": search_features,

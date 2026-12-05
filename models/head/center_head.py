@@ -58,12 +58,6 @@ class CenterHead(nn.Module):
 
         bbox_distances = F.softplus(raw_box)
         check("softplus", bbox_distances)
-        
-        print("\n[CENTER HEAD INPUT]", flush=True)
-
-        print("Template:", tuple(template_feat.shape), flush=True)
-        print("Search:", tuple(search_feat.shape), flush=True)
-
         return {
             "heatmap_logits": heatmap_logits,
             "bbox_distances": bbox_distances

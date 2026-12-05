@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.ckpt
+*.tar
+*.log
+*.out
+wandb/
+runs/
+outputs/
+checkpoints/
+datasets/
+.venv/
+venv/
+*.bak

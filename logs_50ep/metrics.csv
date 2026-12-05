@@ -1,0 +1,1 @@
+epoch,train_loss,focal,siou,l1,train_iou,val_loss,val_iou,epoch_seconds,peak_gpu_gb
